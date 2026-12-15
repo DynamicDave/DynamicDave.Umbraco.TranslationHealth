@@ -13,7 +13,7 @@
       Umbraco version the TestSite runs on. The package itself is still built against its own minimum version, like
       on a real site. Run on another version with e.g. dotnet run -p:TestSiteUmbracoVersion=18.2.1
     -->
-    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">17.7.2</TestSiteUmbracoVersion>
+    <TestSiteUmbracoVersion Condition="'$(TestSiteUmbracoVersion)' == ''">17.9.0</TestSiteUmbracoVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Umbraco.Cms" Version="$(TestSiteUmbracoVersion)" />
@@ -26,9 +26,12 @@
         System.Security.Cryptography.Pkcs 10.0.0 via MailKit/MimeKit: GHSA-2fmv-rv2c-59x7 (medium), GHSA-846f-f764-76mx (high)
         SixLabors.ImageSharp 3.1.12 via Umbraco.Cms.Imaging.ImageSharp: GHSA-gwg2-r3hj-4w44, GHSA-wmxv-xphr-5c9g (medium),
           GHSA-j3p4-wp97-rph4, GHSA-j9gm-c75j-xc9q, GHSA-jjfr-hcj7-qf5w, GHSA-v76p-62qx-wwq2 (high)
+        Microsoft.Bcl.Cryptography 10.0.2 via Umbraco.Cms.Api.Common > OpenIddict > Microsoft.IdentityModel.Tokens:
+          GHSA-jhxf-6qff-p2jg (high)
     -->
     <PackageVersion Include="MessagePack" Version="3.1.12" />
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
-    <PackageVersion Include="SixLabors.ImageSharp" Version="3.2.0" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+    <PackageVersion Include="SixLabors.ImageSharp" Version="3.2.1" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>
