@@ -137,6 +137,45 @@ public class StatusIndexerTests
         Assert.Equal("a2", Nld(r).BaselineFingerprint);
     }
 
+    // Both saves can land in one index when they follow within the worker's quiet period.
+    [Fact]
+    public void Translation_saved_before_a_default_change_in_the_same_index_is_outdated()
+    {
+        var prev = new[]
+        {
+            Stored(C(En, VariantBaseState.Published, "a")),
+            Stored(C(Nl, VariantBaseState.Published, "b"), "a", BaselineSource.Saved),
+        };
+        var r = Run(Doc(C(En, VariantBaseState.Published, "a2", 2), C(Nl, VariantBaseState.Published, "b2", 1)), prev);
+        var v = Nld(r);
+        Assert.Equal("a", v.BaselineFingerprint);
+        Assert.Equal(BaselineSource.Saved, v.BaselineSource);
+        Assert.True(v.Outdated);
+        Assert.Equal(Now, v.OutdatedSinceUtc);
+    }
+
+    [Fact]
+    public void Translation_saved_after_a_default_change_in_the_same_index_is_up_to_date()
+    {
+        var prev = new[]
+        {
+            Stored(C(En, VariantBaseState.Published, "a")),
+            Stored(C(Nl, VariantBaseState.Published, "b"), "a", BaselineSource.Saved),
+        };
+        var r = Run(Doc(C(En, VariantBaseState.Published, "a2", 1), C(Nl, VariantBaseState.Published, "b2", 2)), prev);
+        Assert.Equal("a2", Nld(r).BaselineFingerprint);
+        Assert.False(Nld(r).Outdated);
+    }
+
+    [Fact]
+    public void Culture_created_before_a_default_change_in_the_same_index_is_outdated()
+    {
+        var prev = new[] { Stored(C(En, VariantBaseState.Published, "a")) };
+        var r = Run(Doc(C(En, VariantBaseState.Published, "a2", 2), C(Nl, VariantBaseState.Draft, "b", 1)), prev);
+        Assert.Equal("a", Nld(r).BaselineFingerprint);
+        Assert.True(Nld(r).Outdated);
+    }
+
     [Fact]
     public void New_culture_in_existing_document_records_baseline()
     {

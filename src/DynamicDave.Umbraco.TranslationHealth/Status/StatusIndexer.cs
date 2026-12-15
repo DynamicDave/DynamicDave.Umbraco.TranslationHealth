@@ -18,6 +18,7 @@ public static class StatusIndexer
         var sourceExists = defaultSnapshot is { State: not VariantBaseState.NotCreated };
         var defaultFingerprint = sourceExists ? defaultSnapshot!.Fingerprint : null;
         var defaultUpdate = sourceExists ? defaultSnapshot!.UpdateDateUtc : null;
+        var previousDefaultFingerprint = previous.FirstOrDefault(p => Same(p.Culture, defaultCulture))?.TextFingerprint;
 
         var rows = new List<VariantRow>();
         foreach (var culture in doc.Cultures)
@@ -55,7 +56,8 @@ public static class StatusIndexer
             if (!Same(culture.Culture, defaultCulture))
             {
                 var prev = previous.FirstOrDefault(p => Same(p.Culture, culture.Culture));
-                row = ApplyBaseline(row, prev, previous.Count > 0, mode, defaultFingerprint);
+                var baseline = BaselineAtSave(culture.UpdateDateUtc, defaultFingerprint, defaultUpdate, previousDefaultFingerprint);
+                row = ApplyBaseline(row, prev, previous.Count > 0, mode, baseline);
                 row = ApplyOutdated(row, prev, mode, sourceExists, defaultFingerprint, defaultUpdate, nowUtc);
             }
 
@@ -82,6 +84,22 @@ public static class StatusIndexer
             Outdated = false,
             OutdatedSinceUtc = null,
         };
+
+    /// <summary>
+    /// The default-language fingerprint the translation was saved against. Saves that follow each other within the worker's
+    /// quiet period are indexed together, so the default text may already be newer than when the translation was saved:
+    /// when the default text changed since the previous index and was updated after the translation, the previous default
+    /// fingerprint is the one the translation saw.
+    /// </summary>
+    private static string? BaselineAtSave(
+        DateTime? translationUpdate, string? defaultFingerprint, DateTime? defaultUpdate, string? previousDefaultFingerprint)
+        => previousDefaultFingerprint is not null
+            && defaultFingerprint is not null
+            && previousDefaultFingerprint != defaultFingerprint
+            && translationUpdate is not null
+            && defaultUpdate > translationUpdate
+                ? previousDefaultFingerprint
+                : defaultFingerprint;
 
     private static VariantRow ApplyBaseline(
         VariantRow row, VariantRow? prev, bool documentHadRows, IndexMode mode, string? defaultFingerprint)
