@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <!-- Resolves the package's minimum Umbraco version (17.0.0); its transitive advisories are covered by the
+    <!-- Resolves the package's minimum Umbraco version (19.0.0); its transitive advisories are covered by the
          TestSite vulnerability check, like the package project itself. -->
     <NuGetAuditMode>direct</NuGetAuditMode>
   </PropertyGroup>

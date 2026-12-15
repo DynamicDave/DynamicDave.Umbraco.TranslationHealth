@@ -16,7 +16,7 @@ export type ApplyRequest = {
 };
 
 export type ApplyResponse = {
-    importKey?: string | null;
+    importKey?: null | string;
     applied: number;
     skipped: number;
     items: Array<AppliedItemModel>;
@@ -35,13 +35,13 @@ export type DocumentTranslationModel = {
     status: CellStatus;
     outdated: boolean;
     mode: TrackingMode;
-    outdatedSinceUtc?: string | null;
-    updateDateUtc?: string | null;
-    publishDateUtc?: string | null;
-    name?: string | null;
-    baselineSource: BaselineSource;
-    markedUtc?: string | null;
-    markedByName?: string | null;
+    outdatedSinceUtc?: null | string;
+    updateDateUtc?: null | string;
+    publishDateUtc?: null | string;
+    name?: null | string;
+    baselineSource?: null | BaselineSource;
+    markedUtc?: null | string;
+    markedByName?: null | string;
     canMarkUpToDate: boolean;
 };
 
@@ -59,6 +59,10 @@ export type DocumentTypeModel = {
 export type ErrorResponse = {
     error: string;
 };
+
+export type FileResult = Blob | File;
+
+export type IFormFile = Blob | File;
 
 export type ImportDetailResponse = {
     import: ImportModel;
@@ -82,8 +86,8 @@ export type ImportModel = {
     applied: number;
     skipped: number;
     state: ImportState;
-    undoneUtc?: string | null;
-    undoneBy?: string | null;
+    undoneUtc?: null | string;
+    undoneBy?: null | string;
 };
 
 export type ImportOutcome = 'NewValue' | 'Overwrite' | 'Unchanged' | 'NewKey' | 'SkippedHasValue' | 'SkippedUnknownKey' | 'Error';
@@ -101,17 +105,17 @@ export type ImportPlanResponse = {
 export type ImportRowModel = {
     key: string;
     culture: string;
-    oldValue?: string | null;
+    oldValue?: null | string;
     newValue: string;
     keyCreated: boolean;
 };
-
-export type ImportState = 'Applied' | 'Undone';
 
 export type ImportsResponse = {
     total: number;
     items: Array<ImportModel>;
 };
+
+export type ImportState = 'Applied' | 'Undone';
 
 export type JobKind = 'Rebuild';
 
@@ -123,12 +127,12 @@ export type JobStateModel = {
     userName: string;
     startedUtc: string;
     heartbeatUtc: string;
-    completedUtc?: string | null;
+    completedUtc?: null | string;
     done: number;
     total: number;
     phase: string;
-    error?: string | null;
-    summary?: string | null;
+    error?: null | string;
+    summary?: null | string;
 };
 
 export type JobStatus = 'Running' | 'Completed' | 'Failed' | 'Aborted';
@@ -180,7 +184,7 @@ export type OverviewResponse = {
 export type OverviewRowModel = {
     key: string;
     name: string;
-    parentKey?: string | null;
+    parentKey?: null | string;
     level: number;
     contentTypeAlias: string;
     siteRootKey: string;
@@ -194,10 +198,10 @@ export type PlanItemModel = {
     culture: string;
     outcome: ImportOutcome;
     reason: ImportErrorReason;
-    currentValue?: string | null;
+    currentValue?: null | string;
     newValue: string;
-    fileSource?: string | null;
-    currentSource?: string | null;
+    fileSource?: null | string;
+    currentSource?: null | string;
     sourceChanged: boolean;
     selectedByDefault: boolean;
 };
@@ -215,9 +219,9 @@ export type SiteModel = {
 };
 
 export type StatusModel = {
-    lastIndexError?: string | null;
-    lastIndexErrorUtc?: string | null;
-    lastRebuildUtc?: string | null;
+    lastIndexError?: null | string;
+    lastIndexErrorUtc?: null | string;
+    lastRebuildUtc?: null | string;
 };
 
 export type TrackingMode = 'Date' | 'Fingerprint';
@@ -233,8 +237,8 @@ export type VariantCellModel = {
     status: CellStatus;
     outdated: boolean;
     mode: TrackingMode;
-    name?: string | null;
-    outdatedSinceUtc?: string | null;
+    name?: null | string;
+    outdatedSinceUtc?: null | string;
 };
 
 export type ExportDictionaryData = {
@@ -266,7 +270,7 @@ export type ExportDictionaryResponses = {
     /**
      * OK
      */
-    200: Blob | File;
+    200: FileResult;
 };
 
 export type ExportDictionaryResponse = ExportDictionaryResponses[keyof ExportDictionaryResponses];
@@ -295,7 +299,7 @@ export type GetDictionaryGroupsResponses = {
 export type GetDictionaryGroupsResponse = GetDictionaryGroupsResponses[keyof GetDictionaryGroupsResponses];
 
 export type ApplyImportPlanData = {
-    body?: ApplyRequest;
+    body: ApplyRequest;
     path: {
         planId: string;
     };
@@ -373,8 +377,8 @@ export type GetImportPlanItemsResponses = {
 export type GetImportPlanItemsResponse = GetImportPlanItemsResponses[keyof GetImportPlanItemsResponses];
 
 export type CreateImportPlanData = {
-    body?: {
-        file?: Blob | File;
+    body: {
+        file?: IFormFile;
     };
     path?: never;
     query?: {
@@ -566,6 +570,10 @@ export type GetDocumentTypesErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetDocumentTypesResponses = {
@@ -664,6 +672,10 @@ export type GetCurrentJobErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetCurrentJobResponses = {
@@ -691,6 +703,10 @@ export type GetLanguagesErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetLanguagesResponses = {
@@ -727,6 +743,10 @@ export type GetOverviewErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetOverviewError = GetOverviewErrors[keyof GetOverviewErrors];
@@ -763,6 +783,10 @@ export type ExportOverviewErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type ExportOverviewError = ExportOverviewErrors[keyof ExportOverviewErrors];
@@ -771,7 +795,7 @@ export type ExportOverviewResponses = {
     /**
      * OK
      */
-    200: Blob | File;
+    200: FileResult;
 };
 
 export type ExportOverviewResponse = ExportOverviewResponses[keyof ExportOverviewResponses];
@@ -788,6 +812,10 @@ export type RebuildOverviewErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
     /**
      * Conflict
      */
@@ -820,6 +848,10 @@ export type GetOverviewTotalsErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetOverviewTotalsResponses = {
@@ -843,6 +875,10 @@ export type GetSitesErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetSitesResponses = {
@@ -866,6 +902,10 @@ export type GetStatusErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetStatusResponses = {

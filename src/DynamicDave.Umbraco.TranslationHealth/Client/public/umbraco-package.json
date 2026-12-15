@@ -1,7 +1,7 @@
 {
   "id": "DynamicDave.Umbraco.TranslationHealth",
   "name": "DynamicDave.Umbraco.TranslationHealth",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "allowTelemetry": true,
   "AuthorDetails": {
     "Name": "Dynamic Dave",

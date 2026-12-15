@@ -55,15 +55,15 @@ export class TranslationDictionaryService {
         });
     }
     
-    public static createImportPlan<ThrowOnError extends boolean = false>(options?: Options<CreateImportPlanData, ThrowOnError>): RequestResult<CreateImportPlanResponses, CreateImportPlanErrors, ThrowOnError> {
-        return (options?.client ?? client).post<CreateImportPlanResponses, CreateImportPlanErrors, ThrowOnError>({
+    public static createImportPlan<ThrowOnError extends boolean = false>(options: Options<CreateImportPlanData, ThrowOnError>): RequestResult<CreateImportPlanResponses, CreateImportPlanErrors, ThrowOnError> {
+        return (options.client ?? client).post<CreateImportPlanResponses, CreateImportPlanErrors, ThrowOnError>({
             ...formDataBodySerializer,
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/umbraco/dynamicdave-translationhealth/api/v1/dictionary/import/plan',
             ...options,
             headers: {
                 'Content-Type': null,
-                ...options?.headers
+                ...options.headers
             }
         });
     }

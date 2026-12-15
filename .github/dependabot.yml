@@ -34,3 +34,38 @@ updates:
     directory: /
     schedule:
       interval: monthly
+
+  # The umbraco-17-18 branch (package 18.0.x for Umbraco 17 and 18, net10.0). Dependabot only reads this file from
+  # the default branch, so the long-lived older lines get their own entries here, with the same rules as above.
+  - package-ecosystem: nuget
+    directories: ["/tests/*"]
+    target-branch: umbraco-17-18
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "Umbraco.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Umbraco.Cms.Api.Common"
+      - dependency-name: "Umbraco.Cms.Api.Management"
+      - dependency-name: "Umbraco.Cms.Web.Common"
+    groups:
+      nuget-umbraco-17-18:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /src/DynamicDave.Umbraco.TranslationHealth/Client
+    target-branch: umbraco-17-18
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "@umbraco-cms/backoffice"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-umbraco-17-18:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: umbraco-17-18
+    schedule:
+      interval: monthly
