@@ -13,7 +13,14 @@ The package never changes page content. The only content-related data it writes 
 
     dotnet add package DynamicDave.Umbraco.TranslationHealth
 
-Supported Umbraco versions: **17.x and 18.x** (net10.0). One build runs unchanged on both. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions, one package line per Umbraco major:
+
+| Umbraco | .NET | Package version | Tested |
+| --- | --- | --- | --- |
+| 19 | net11.0 | 19.x | 19.0.0 |
+| 17 and 18 | net10.0 | 18.0.x | 17.0.0, 17.8.1, 18.3.1 and 18.4.0 |
+
+The backoffice UI is available in English, Dutch, German, French and Danish.
 
 The package creates its tables with a package migration at startup and then builds the status table in the background. Sites with `Umbraco:CMS:Unattended:PackageMigrationsUnattended` set to `false` must run the migration from the backoffice (Packages section) first.
 
