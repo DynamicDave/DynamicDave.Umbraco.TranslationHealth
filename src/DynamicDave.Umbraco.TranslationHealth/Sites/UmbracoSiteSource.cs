@@ -8,7 +8,7 @@ namespace DynamicDave.Umbraco.TranslationHealth.Sites;
 
 /// <summary>
 /// Reads sites and their languages from Umbraco. Candidates are the top-level documents plus every document that
-/// carries a domain (a nested root), because <c>IDomainService</c> cannot list all domains in Umbraco 18.
+/// carries a domain (a nested root), because <c>IDomainService</c> cannot list all domains.
 /// The result is cached for 60 seconds; <see cref="ClearCache"/> drops it.
 /// </summary>
 public sealed class UmbracoSiteSource(
@@ -65,7 +65,7 @@ public sealed class UmbracoSiteSource(
         {
             foreach (var key in rootKeys)
             {
-                if (UmbracoContentSnapshotSource.GetByKey(contentService, key) is { Trashed: false } root && seen.Add(root.Id)) candidates.Add(root);
+                if (contentService.GetById(key) is { Trashed: false } root && seen.Add(root.Id)) candidates.Add(root);
             }
         }
 

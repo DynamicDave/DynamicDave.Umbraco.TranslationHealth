@@ -109,8 +109,7 @@ public static class SnapshotBuilder
 }
 
 /// <summary>
-/// Reads document snapshots through <c>IContentService</c>. Members that moved to <c>IPublishableContentBase</c> in
-/// Umbraco 18 are bound by name. The state of a published culture compares the draft with the published fingerprint
+/// Reads document snapshots through <c>IContentService</c>. The state of a published culture compares the draft with the published fingerprint
 /// instead of using <c>IsCultureEdited</c>, which is wrong for block-only edits (prototype findings, section 1).
 /// All injected services are singletons in Umbraco, so this class is registered as a singleton.
 /// </summary>
@@ -124,19 +123,6 @@ public sealed class UmbracoContentSnapshotSource(
     IOptionsMonitor<TranslationHealthOptions> options,
     TimeProvider timeProvider) : IContentSnapshotSource
 {
-    // IContentService.GetById(Guid) moved to IContentServiceBase<IContent> in Umbraco 18.
-    internal static readonly Func<IContentService, Guid, IContent?> GetByKey =
-        InterfaceMethod.BindOpen<Func<IContentService, Guid, IContent?>>(typeof(IContentService), "GetById");
-
-    private static readonly Func<IContent, string, bool> IsCulturePublished =
-        InterfaceMethod.BindOpen<Func<IContent, string, bool>>(typeof(IContent), "IsCulturePublished");
-
-    private static readonly Func<IContent, string, DateTime?> GetPublishDate =
-        InterfaceMethod.BindOpen<Func<IContent, string, DateTime?>>(typeof(IContent), "GetPublishDate");
-
-    private static readonly Func<IContent, string, string?> GetPublishName =
-        InterfaceMethod.BindOpen<Func<IContent, string, string?>>(typeof(IContent), "GetPublishName");
-
     private static readonly TimeSpan TypeIdsCacheDuration = TimeSpan.FromSeconds(60);
 
     private readonly object _typeIdsLock = new();
@@ -145,7 +131,7 @@ public sealed class UmbracoContentSnapshotSource(
 
     public DocumentSnapshot? Get(Guid key)
     {
-        var content = GetByKey(contentService, key);
+        var content = contentService.GetById(key);
         if (content is null || content.Trashed || !IsIncluded(content.ContentType.Variations, content.ContentType.Alias))
         {
             return null;
@@ -248,15 +234,13 @@ public sealed class UmbracoContentSnapshotSource(
             return new CultureSnapshot(culture, VariantBaseState.NotCreated, null, null, null, null);
         }
 
-        // IsCulturePublished, GetPublishDate and GetPublishName moved to IPublishableContentBase in Umbraco 18: see the bound delegates.
-
         var name = content.GetCultureName(culture);
         var fingerprint = VariantFingerprint.Compute(name, Texts(content, culture, published: false));
 
         var state = VariantBaseState.Draft;
-        if (IsCulturePublished(content, culture))
+        if (content.IsCulturePublished(culture))
         {
-            var publishedFingerprint = VariantFingerprint.Compute(GetPublishName(content, culture), Texts(content, culture, published: true));
+            var publishedFingerprint = VariantFingerprint.Compute(content.GetPublishName(culture), Texts(content, culture, published: true));
             state = publishedFingerprint == fingerprint ? VariantBaseState.Published : VariantBaseState.PublishedPendingChanges;
         }
 
@@ -264,7 +248,7 @@ public sealed class UmbracoContentSnapshotSource(
             culture,
             state,
             ToUtc(content.GetUpdateDate(culture)),
-            ToUtc(GetPublishDate(content, culture)),
+            ToUtc(content.GetPublishDate(culture)),
             name,
             fingerprint);
     }

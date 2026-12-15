@@ -7,7 +7,7 @@ namespace DynamicDave.Umbraco.TranslationHealth.Security;
 /// Language permissions of a user, decided by Umbraco's own rule <c>IReadOnlyUserGroup.HasAccessToLanguage</c>
 /// (Umbraco.Core/Models/Membership/IReadOnlyUserGroup.cs: <c>HasAccessToAllLanguages || AllowedLanguages.Contains(id)</c>;
 /// <c>UserExtensions.CalculateAllowedLanguageIds</c> combines groups the same way). A group that does not have access
-/// to all languages and lists none grants nothing. The member is on the same interface in Umbraco 17 and 18.
+/// to all languages and lists none grants nothing.
 /// </summary>
 public static class AccessPolicy
 {

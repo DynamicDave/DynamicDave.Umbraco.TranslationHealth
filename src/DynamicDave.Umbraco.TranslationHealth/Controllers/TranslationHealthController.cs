@@ -362,7 +362,7 @@ public class TranslationHealthController(
     private string BackofficeUrl(Guid key)
     {
         var request = HttpContext.Request;
-        // The backoffice path is /umbraco (GlobalSettings no longer has a setting for it in Umbraco 17).
+        // The backoffice path is /umbraco (GlobalSettings has no setting for it).
         var path = hostingEnvironment.ToAbsolute("~/umbraco").TrimEnd('/');
         return $"{request.Scheme}://{request.Host}{path}/section/content/workspace/document/edit/{key}";
     }

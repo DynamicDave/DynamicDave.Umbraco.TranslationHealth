@@ -16,7 +16,6 @@ public class TranslationHealthMigrationPlan : PackageMigrationPlan
         .To<SeedJobState>("dynamicdave-translationhealth-2-job-state");
 }
 
-// AsyncMigrationBase exists in Umbraco 17 and 18; MigrationBase was removed in 18.
 public class CreateTables(IMigrationContext context) : AsyncMigrationBase(context)
 {
     protected override Task MigrateAsync()

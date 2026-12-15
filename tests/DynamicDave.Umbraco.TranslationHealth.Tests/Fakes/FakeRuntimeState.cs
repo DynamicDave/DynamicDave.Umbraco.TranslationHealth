@@ -5,8 +5,8 @@ using Umbraco.Cms.Core.Services;
 namespace DynamicDave.Umbraco.TranslationHealth.Tests.Fakes;
 
 /// <summary>
-/// An <see cref="IRuntimeState"/> that only knows its <see cref="Level"/>; the interface differs between Umbraco 17 and 18,
-/// so a proxy is used instead of an implementation. Every other member returns its default.
+/// An <see cref="IRuntimeState"/> that only knows its <see cref="Level"/>; a proxy is used instead of an
+/// implementation, so new interface members do not break the tests. Every other member returns its default.
 /// </summary>
 public class FakeRuntimeState : DispatchProxy
 {
