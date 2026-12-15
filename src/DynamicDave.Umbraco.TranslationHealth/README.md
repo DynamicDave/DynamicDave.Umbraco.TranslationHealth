@@ -135,7 +135,7 @@ Optional:
   - Rebuild: about 5.6 seconds, or about 15 seconds while editors are saving.
   - Overview, first page: under 10 ms. Filtered overview and totals: under 100 ms.
   - Full export of all 10,165 rows: about 0.7 seconds.
-- Not tested on SQL Server.
+- Also tested on SQL Server 2019 (Umbraco 17.0 and 18.3): same results, no SQL Server specific issues.
 
 ### SQLite and editing during a rebuild
 
@@ -143,7 +143,7 @@ On SQLite, a save that overlaps another connection's commit can hang inside Umbr
 
 The rebuild therefore yields to editors: before each write it waits up to 30 seconds for a 2 second pause in editing, and it writes in chunks of 1000 documents. In the test above, with 1 editor saving during a rebuild, 0 of 50 saves got stuck. With 4 editors who started saving in the same second as a manual rebuild, about 3 of 50 saves still hung.
 
-On SQLite, start a rebuild when nobody is editing. For production with several editors, use SQL Server (not tested with this package).
+On SQLite, start a rebuild when nobody is editing. For production with several editors, use SQL Server.
 
 ## Behind a proxy
 
