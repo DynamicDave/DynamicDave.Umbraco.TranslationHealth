@@ -23,11 +23,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check that the tag is on main
+      - name: Check that the tag is on umbraco-17-18
         run: |
-          git fetch origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::Tag $GITHUB_REF_NAME does not point at a commit on main."
+          git fetch origin umbraco-17-18
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/umbraco-17-18; then
+            echo "::error::Tag $GITHUB_REF_NAME does not point at a commit on umbraco-17-18."
             exit 1
           fi
 
@@ -82,4 +82,4 @@ jobs:
         run: |
           prerelease=""
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease="--prerelease"; fi
-          gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg --title "$GITHUB_REF_NAME" --generate-notes $prerelease
+          gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg --title "$GITHUB_REF_NAME" --generate-notes --latest=false $prerelease

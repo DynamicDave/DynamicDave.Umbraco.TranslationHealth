@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [umbraco-17-18]
   pull_request:
   workflow_dispatch:
 
