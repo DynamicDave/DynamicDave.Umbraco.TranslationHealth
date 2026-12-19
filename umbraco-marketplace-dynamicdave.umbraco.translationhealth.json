@@ -12,7 +12,7 @@
     "Description": "Umbraco developer from the Netherlands",
     "Url": "https://github.com/dynamicdave",
     "ImageUrl": "https://github.com/dynamicdave.png",
-    "SyncContributorsFromRepository": true
+    "SyncContributorsFromRepository": false
   },
   "Screenshots": [
     {
