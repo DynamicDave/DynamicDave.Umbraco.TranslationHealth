@@ -15,6 +15,7 @@ public sealed class EditorActivity
 
     private readonly TimeProvider _timeProvider;
     private readonly Action<TimeSpan, CancellationToken> _sleep;
+    private readonly TimeSpan _poll = Poll;
     private long _lastChangeTicks;
 
     public EditorActivity(TimeProvider timeProvider)
@@ -24,6 +25,10 @@ public sealed class EditorActivity
         // A cancel wakes the wait at once.
         _sleep = (by, cancellationToken) => cancellationToken.WaitHandle.WaitOne(by);
     }
+
+    /// <summary>For tests: the default wait with another poll interval.</summary>
+    internal EditorActivity(TimeProvider timeProvider, TimeSpan poll)
+        : this(timeProvider) => _poll = poll;
 
     public EditorActivity(TimeProvider timeProvider, Action<TimeSpan> sleep)
     {
@@ -61,7 +66,7 @@ public sealed class EditorActivity
                 return false;
             }
 
-            _sleep(Poll, cancellationToken);
+            _sleep(_poll, cancellationToken);
         }
     }
 }
