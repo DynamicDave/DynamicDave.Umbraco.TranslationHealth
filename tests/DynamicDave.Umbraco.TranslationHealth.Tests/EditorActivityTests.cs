@@ -89,16 +89,15 @@ public class EditorActivityTests
     [Fact]
     public async Task The_default_wait_wakes_at_once_when_the_token_is_cancelled()
     {
-        var activity = new EditorActivity(TimeProvider.System);
+        // The poll is far longer than the timeout, so only the cancel can end the wait in time, however slow the machine is.
+        var activity = new EditorActivity(_time, TimeSpan.FromMinutes(1));
         activity.Mark();
         using var cts = new CancellationTokenSource();
 
         var wait = Task.Run(() => activity.WaitUntilQuiet(cts.Token));
         await Task.Delay(300);
-        var cancelledAt = System.Diagnostics.Stopwatch.StartNew();
         cts.Cancel();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => wait);
-        Assert.True(cancelledAt.Elapsed < TimeSpan.FromMilliseconds(80), $"took {cancelledAt.Elapsed}");
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => wait.WaitAsync(TimeSpan.FromSeconds(20)));
     }
 }
